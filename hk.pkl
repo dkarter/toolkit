@@ -1,0 +1,24 @@
+amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ["betterleaks"] {
+        // betterleaks 2 reads the staged changes as a patch on stdin.
+        check = "bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact --no-banner'"
+      }
+    }
+  }
+  ["commit-msg"] {
+    steps {
+      ["conventional-commits"] { check = "committed --commit-file {{commit_msg_file}}" }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      ["check-formatting"] { check = "task ci:fmt:check" }
+    }
+  }
+}

@@ -1,9 +1,9 @@
 [tools]
 "github:crate-ci/committed" = "latest"
 dprint = "latest"
-gitleaks = "latest"
-lefthook = "latest"
 task = "latest"
+hk = "2.17.0"
+betterleaks = "2.0.3"
 
 [hooks]
-postinstall = "lefthook install"
+postinstall = "hk install --mise"

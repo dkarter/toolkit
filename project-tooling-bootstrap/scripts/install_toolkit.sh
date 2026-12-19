@@ -82,7 +82,7 @@ copy_template() {
 
 copy_template "mise.toml"
 copy_template "dprint.json"
-copy_template "lefthook.yml"
+copy_template "hk.pkl"
 copy_template "committed.toml"
 copy_template "fnox.toml"
 
@@ -96,7 +96,6 @@ Done.
 
 Run in the target repository:
   mise install
-  lefthook install
   mise run fmt
   mise run fmt-check
 EOF
